@@ -64,31 +64,27 @@ christmas-tree/
 
 ## 📦 部署到 GitHub Pages
 
-### 1. 仓库准备
+本仓库已部署到 GitHub Pages，线上地址：
 
-在 GitHub 新建仓库并推送本项目代码：
+```
+https://mqjing.github.io/galaxy-christmas-tree/
+```
+
+### 自动部署（GitHub Actions）
+
+- 工作流文件：`.github/workflows/deploy.yml`
+- 触发条件：推送 `main` 分支，或在 Actions 页面手动 `Run workflow`。
+- 执行流程：检出代码 → 安装 Node 20 → `npm ci` → `npm run build` → 上传 `dist/` 产物 → 部署到 Pages。
+- 仓库 **Settings → Pages** 的 **Source** 需选择 **GitHub Actions**（当前已配置）。
+
+### 重新部署（本地手动分支方式，备用）
+
+若不想用 Actions，也可把构建产物直接发布到 `gh-pages` 分支：
 
 ```bash
-git init
-git add .
-git commit -m "feat: galaxy christmas tree"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
-```
-
-### 2. 开启 Pages
-
-仓库 **Settings → Pages**，**Source** 选择 **GitHub Actions**（无需手动选分支）。
-
-### 3. 自动部署
-
-推送 `main` 分支后，`.github/workflows/deploy.yml` 自动执行：安装依赖 → `npm run build` → 上传 `dist/` → 部署到 Pages。
-
-访问地址：
-
-```
-https://<你的用户名>.github.io/<仓库名>/
+npm run build
+npx gh-pages -d dist
+# 或：把 dist 内容提交到 gh-pages 分支根目录，Settings → Pages 选择该分支
 ```
 
 > `vite.config.js` 已配置 `base: './'` 相对路径，可直接运行在 Pages 子路径下，无需按仓库名调整。
